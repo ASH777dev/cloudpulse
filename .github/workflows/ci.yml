@@ -40,7 +40,9 @@ jobs:
         run: docker build -f Dockerfile.ingestion -t cloudpulse-ingestion:ci .
 
       - name: Build anomaly-worker Docker image
-        run: docker build -f Dockerfile.worker -t cloudpulse-worker:ci .dashboard-ci:
+        run: docker build -f Dockerfile.worker -t cloudpulse-worker:ci .
+
+  dashboard-ci:
     runs-on: ubuntu-latest
     defaults:
       run:
