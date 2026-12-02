@@ -62,22 +62,20 @@ def init_database() -> None:
     if not database_url:
         raise RuntimeError("DATABASE_URL is missing in .env")
 
-    with psycopg.connect(database_url, autocommit=True) as conn:
-        with conn.cursor() as cur:
-            cur.execute(SCHEMA_SQL)
-            cur.execute(
-                """
-                SELECT table_name
-                FROM information_schema.tables
-                WHERE table_schema = 'public'
-                ORDER BY table_name;
-                """
-            )
-            tables = [row[0] for row in cur.fetchall()]
+    with psycopg.connect(database_url, autocommit=True) as conn, conn.cursor() as cur:
+        cur.execute(SCHEMA_SQL)
+        cur.execute(
+            """
+            SELECT table_name
+            FROM information_schema.tables
+            WHERE table_schema = 'public'
+            ORDER BY table_name;
+            """
+        )
+        tables = [row[0] for row in cur.fetchall()]
 
     print("Neon PostgreSQL connected successfully.")
     print(f"Verified tables: {', '.join(tables)}")
-
 
 if __name__ == "__main__":
     init_database()
