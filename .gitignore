@@ -1,19 +1,17 @@
-# Terraform
-**/.terraform/*
-*.tfstate
-*.tfstate.*
-*.tfvars
-!terraform.tfvars.example
-.terraform.lock.hcl
+# Environment & Secrets
+.env
+.env.local
+*.pem
+*.key
 
 # Python
 .venv/
 __pycache__/
 *.pyc
 .pytest_cache/
+.ruff_cache/
 
-# Node / Next.js
+# Node / Next.js (Phase 4)
 node_modules/
 .next/
-.env
-.env.local
+out/
