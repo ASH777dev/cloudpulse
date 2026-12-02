@@ -59,6 +59,17 @@ async def _dispatch_event(event: TelemetryEvent) -> tuple[str, str | None]:
                     "Upstash-Retries": "3",
                     "Upstash-Deduplication-Id": event.event_id,
                 },
+                resp = await client.post(
+                 f"{qstash_url}/v2/publish/{worker_url}",
+                 json=payload,
+                 headers={
+                     "Authorization": f"Bearer {qstash_token}",
+                     "Content-Type": "application/json",
+                     "Upstash-Retries": "3",
+                     "Upstash-Retry-Delay": "pow(2, retried) * 2000",
+                     "Upstash-Deduplication-Id": event.event_id,
+                 },
+             )
             )
             if resp.status_code >= 400:
                 raise HTTPException(
